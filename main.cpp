@@ -5,8 +5,6 @@
 #include <iomanip>
 using namespace std;
 
-// ================= PASSENGER CLASS =================
-
 class passenger
 {
 protected:
@@ -55,9 +53,6 @@ public:
     virtual ~passenger() {}
 };
 
-
-// ================= STUDENT CLASS =================
-
 class student : public passenger
 {
     string studentId;
@@ -83,9 +78,6 @@ public:
         cout << "Concession: 25%" << endl;
     }
 };
-
-
-// ================= SENIOR CITIZEN CLASS =================
 
 class seniorCitizen : public passenger
 {
@@ -120,9 +112,6 @@ public:
     }
 };
 
-
-// ================= DIVYANG CLASS =================
-
 class divyang : public passenger
 {
     string disabilitytype;
@@ -148,9 +137,6 @@ public:
         cout << "Concession: 40%" << endl;
     }
 };
-
-
-// ================= PREMIUM SENIOR CLASS =================
 
 class premiumSenior : public seniorCitizen
 {
@@ -180,9 +166,6 @@ public:
         cout << "Concession: " << (age >= 60 ? "40%" : "Not eligible") << endl;
     }
 };
-
-
-// ================= BUS CLASS =================
 
 class bus
 {
@@ -338,9 +321,6 @@ public:
         }
     }
 };
-
-
-// ================= MAIN FUNCTION =================
 
 int main()
 {
