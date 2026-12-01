@@ -1,16 +1,19 @@
+
 #include <iostream>
-
-
+#include <vector>
+#include <string>
+#include <iomanip>
 using namespace std;
 
 class passenger
 {
-public:
+protected:
     string name;
     int age;
     float distance;
+    float basefare;
 
-    int basefare;
+public:
 
     passenger()
     {
@@ -18,10 +21,10 @@ public:
         age = 0;
         distance = 0;
         basefare = 0;
-    };
+    }
+
     passenger(string n, int a, float d)
     {
-
         name = n;
         age = a;
         distance = d;
@@ -33,19 +36,21 @@ public:
         return basefare;
     }
 
-    void displaydetails()
+    virtual void displaydetails()
     {
-        cout << "passenger information are" << endl;
-        cout << name << endl;
-        cout << age << endl;
-        cout << distance << endl;
-        cout << fare() << endl;
+        cout << "Passenger Information" << endl;
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+        cout << "Distance: " << distance << endl;
+        cout << "Final Fare: " << fare() << endl;
     }
 
     float getBaseFare()
     {
         return basefare;
     }
+
+    virtual ~passenger() {}
 };
 
 class student : public passenger
@@ -53,17 +58,19 @@ class student : public passenger
     string studentId;
     float finalfare;
 
-    student()
-    {
+public:
 
+    student() : passenger()
+    {
         studentId = "";
         finalfare = 0;
     }
 
     student(string n, int a, float d, string sI)
+        : passenger(n, a, d)
     {
-        finalfare = 0;
         studentId = sI;
+        finalfare = 0;
     }
 
     float fare() override
@@ -72,44 +79,43 @@ class student : public passenger
         return finalfare;
     }
 
-    void displayDetails()
+    void displaydetails() override
     {
-        cout << "student details are" << endl;
-        cout << name;
-        cout << age;
-        cout << distance;
-        cout << studentId;
-        cout << "final fare is" << fare() << endl;
+        cout << "\nStudent Details" << endl;
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+        cout << "Distance: " << distance << endl;
+        cout << "Student ID: " << studentId << endl;
+        cout << "Base Fare: " << basefare << endl;
+        cout << "Final Fare: " << fare() << endl;
     }
 };
 
+
 class seniorCitizen : public passenger
 {
+protected:
+    bool found;
+    float finalfare;
 
 public:
-    seniorCitizen()
+
+    seniorCitizen() : passenger()
     {
         found = false;
         finalfare = 0;
-    };
-
-    bool found = false;
-    int finalfare;
+    }
 
     seniorCitizen(string n, int a, float d)
+        : passenger(n, a, d)
     {
-        name = n;
-        age = a;
-        distance = d;
-
-        if (age >= 60)
-        {
-            found = true;
-        }
+        found = (age >= 60);
+        finalfare = 0;
     }
+
     float fare() override
     {
-        if (found == true)
+        if (found)
         {
             finalfare = basefare - (basefare * 30 / 100);
         }
@@ -117,35 +123,45 @@ public:
         {
             finalfare = basefare;
         }
+
         return finalfare;
     }
 
-    void displayTickets()
+    void displaydetails() override
     {
-        cout << "seniorcitizen tickets and details are" << endl;
-        cout << name << endl;
-        cout << age << endl;
-        cout << distance << endl;
-        cout << fare() << endl;
+        cout << "\nSenior Citizen Details" << endl;
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+        cout << "Distance: " << distance << endl;
+        cout << "Base Fare: " << basefare << endl;
+
+        if (found)
+            cout << "Concession: 30%" << endl;
+        else
+            cout << "Not Eligible for Concession" << endl;
+
+        cout << "Final Fare: " << fare() << endl;
     }
 };
 
 class divyang : public passenger
 {
-public:
     string disabilitytype;
-    int finalfare = 0;
+    float finalfare;
 
-    divyang()
+public:
+
+    divyang() : passenger()
     {
         disabilitytype = "";
         finalfare = 0;
-    };
+    }
 
     divyang(string n, int a, float d, string dI)
+        : passenger(n, a, d)
     {
         disabilitytype = dI;
-        finalfare=0;
+        finalfare = 0;
     }
 
     float fare() override
@@ -154,44 +170,61 @@ public:
         return finalfare;
     }
 
-    void displayTickets()
+    void displaydetails() override
     {
-        cout << "divyang details" << endl;
-        cout << name << endl;
-        cout << age << endl;
-        cout << distance << endl;
-        cout << disabilitytype << endl;
-        cout << fare() << endl;
+        cout << "\nDivyang Details" << endl;
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+        cout << "Distance: " << distance << endl;
+        cout << "Disability Type: " << disabilitytype << endl;
+        cout << "Base Fare: " << basefare << endl;
+        cout << "Final Fare: " << fare() << endl;
     }
 };
 
 class premiumSenior : public seniorCitizen
 {
-public:
     string membershipId;
-    int finalfare;
-    premiumSenior();
+    float finalfare;
+
+public:
+
+    premiumSenior() : seniorCitizen()
+    {
+        membershipId = "";
+        finalfare = 0;
+    }
 
     premiumSenior(string n, int a, float d, string mI)
+        : seniorCitizen(n, a, d)
     {
-        finalfare=0;
         membershipId = mI;
-    };
+        finalfare = 0;
+    }
 
     float fare() override
     {
-        finalfare = basefare - (basefare * 40 / 100);
+        if (age >= 60)
+        {
+            finalfare = basefare - (basefare * 40 / 100);
+        }
+        else
+        {
+            finalfare = basefare;
+        }
+
         return finalfare;
     }
 
-    void displayTicket()
+    void displaydetails() override
     {
-        cout << "premium senior details" << endl;
-        cout << name << endl;
-        cout << age << endl;
-        cout << distance << endl;
-        cout << membershipId << endl;
-        cout << fare() << endl;
+        cout << "\nPremium Senior Details" << endl;
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+        cout << "Distance: " << distance << endl;
+        cout << "Membership ID: " << membershipId << endl;
+        cout << "Base Fare: " << basefare << endl;
+        cout << "Final Fare: " << fare() << endl;
     }
 };
 
@@ -200,23 +233,105 @@ class bus
     int busNumber;
     string routeName;
     int totalPassengers;
-    int totalRevenue;
-    int passengers[];
+    float totalRevenue;
+    float totalConcession;
 
-    bus()
+    vector<passenger*> passengers;
+
+public:
+
+    bus(int b, string r)
     {
-        cout << "bus details" << endl;
-        cout << busNumber << endl;
-        cout << totalPassengers << endl;
-        cout << totalRevenue << endl;
+        busNumber = b;
+        routeName = r;
+        totalPassengers = 0;
+        totalRevenue = 0;
+        totalConcession = 0;
     }
 
-    void addPassenger()
+    void addPassenger(passenger* p)
     {
+        passengers.push_back(p);
+        totalPassengers++;
+
+        cout << "Passenger added successfully!" << endl;
     }
+
+    void displayAllTickets()
+    {
+        cout << "\n==================================" << endl;
+        cout << "       BUS TICKET DETAILS" << endl;
+        cout << "==================================" << endl;
+
+        for (passenger* p : passengers)
+        {
+            p->displaydetails();
+
+            cout << "----------------------------------" << endl;
+        }
+    }
+
+    void calculateRevenue()
+    {
+        totalRevenue = 0;
+        totalConcession = 0;
+
+        for (passenger* p : passengers)
+        {
+            totalRevenue += p->fare();
+
+            totalConcession +=
+                p->getBaseFare() - p->fare();
+        }
+    }
+
+    void displaySummary()
+    {
+        calculateRevenue();
+
+        cout << "\n==================================" << endl;
+        cout << "         BUS SUMMARY" << endl;
+        cout << "==================================" << endl;
+
+        cout << "Bus Number: " << busNumber << endl;
+        cout << "Route: " << routeName << endl;
+        cout << "Total Passengers: " << totalPassengers << endl;
+
+        cout << fixed << setprecision(2);
+
+        cout << "Total Revenue: Rs. "
+             << totalRevenue << endl;
+
+        cout << "Total Concession: Rs. "
+             << totalConcession << endl;
+
+        cout << "==================================" << endl;
+    }
+
 };
+
 int main()
 {
+    student s1("Rahul", 20, 100, "ST101");
+
+    seniorCitizen s2("Amit", 65, 100);
+
+    divyang d1("Rohit", 30, 100, "Physical");
+
+    premiumSenior p1("Ramesh", 70, 100, "PR101");
+
+    bus b1(101, "Jaipur to Delhi");
+
+    cout << "\nAdding Passengers..." << endl;
+
+    b1.addPassenger(&s1);
+    b1.addPassenger(&s2);
+    b1.addPassenger(&d1);
+    b1.addPassenger(&p1);
+
+    b1.displayAllTickets();
+
+    b1.displaySummary();
 
     return 0;
 }
