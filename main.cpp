@@ -5,6 +5,7 @@
 #include <iomanip>
 using namespace std;
 
+// main passenger class
 class passenger
 {
 protected:
@@ -53,6 +54,7 @@ public:
     virtual ~passenger() {}
 };
 
+// student class
 class student : public passenger
 {
     string studentId;
@@ -79,6 +81,7 @@ public:
     }
 };
 
+// senior citizen class 
 class seniorCitizen : public passenger
 {
 protected:
@@ -112,6 +115,7 @@ public:
     }
 };
 
+//divyang class
 class divyang : public passenger
 {
     string disabilitytype;
@@ -138,6 +142,7 @@ public:
     }
 };
 
+//premium senior citizen class
 class premiumSenior : public seniorCitizen
 {
     string membershipId;
@@ -167,6 +172,7 @@ public:
     }
 };
 
+// bus class
 class bus
 {
     int busNumber;
@@ -322,6 +328,7 @@ public:
     }
 };
 
+// main function
 int main()
 {
     int busNumber;
